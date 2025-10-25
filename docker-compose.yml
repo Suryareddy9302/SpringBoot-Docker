@@ -1,0 +1,27 @@
+#version: "3.7"
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    networks:
+      - s-network
+
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:latest
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: surendra
+      MYSQL_PASSWORD: 9302
+
+      MYSQL_DATABASE: NewDetails
+    ports:
+      - "3307:3306"
+    networks:
+      - s-network
+networks:
+  s-network:
+    driver: bridge
